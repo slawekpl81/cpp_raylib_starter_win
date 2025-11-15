@@ -1,0 +1,12 @@
+docker build -t slk-cpp-builder-win .
+docker run --rm -it -v ${PWD}:/usr/src/app slk-cpp-builder-win
+
+    in container:
+
+        mkdir build-win
+        cd build-win
+        cmake -DCMAKE_TOOLCHAIN_FILE=cmake-mingw-w64.toolchain -G "Ninja" ..
+        ninja
+                     ---- OR  ----
+        cmake -DCMAKE_TOOLCHAIN_FILE=cmake-mingw-w64.toolchain -G "Unix Makefiles" ..
+        make
